@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #FAF7F0;
+    --bg-surface: #FFFFFF;
+    --bg-surface-warm: #F4EFE4;
+    --bg-midnight: #0B2822;
+    --bg-midnight-deep: #071C17;
+    --bg-navy: #0D1B2A;
+    --text-primary: #0D1B2A;
+    --text-secondary: #43505C;
+    --text-muted: #6C7884;
+    --accent-gold: #C8A253;
+    --accent-gold-hover: #B58E3E;
+    --accent-gold-soft: rgba(200, 162, 83, 0.14);
+    --border-hairline: rgba(13, 27, 42, 0.09);
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Soft snow drift animation using compositor-only transform and opacity */
+@keyframes snowfall-drift {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--flake-opacity, 0.45);
+  }
+  85% {
+    opacity: var(--flake-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(var(--flake-sway, 18px), 108vh, 0);
+    opacity: 0;
+  }
+}
+
+.snowflake-particle {
+  position: absolute;
+  top: -8vh;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: snowfall-drift var(--flake-duration, 14s) linear var(--flake-delay, 0s) infinite;
+}
+
+@keyframes envelope-reveal-settle {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-reveal-settle {
+  animation: envelope-reveal-settle 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake-particle {
+    animation: none;
+    opacity: 0.18;
+    transform: translateY(24vh);
+  }
+  .animate-reveal-settle {
+    animation: none;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(13, 27, 42, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(13, 27, 42, 0.28);
+}
